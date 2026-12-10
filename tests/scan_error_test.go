@@ -19,13 +19,32 @@ func TestScanErrorWrapsModelAndField(t *testing.T) {
 		_, err := ant.Raw[User](app, "SELECT NULL AS name").All(ctx)
 		require.Error(t, err)
 
-		require.Contains(t, err.Error(), "User.Name",
-			"the wrapped error must name the model and field")
-		require.Contains(t, err.Error(), "string",
-			"the wrapped error must name the field's type")
-		require.Contains(t, err.Error(), "*string or sql.Null[string]",
-			"the wrapped error must name the fix")
-		require.Contains(t, err.Error(), "converting NULL to string is unsupported",
-			"the wrapped error must keep the original database/sql error")
+		require.Contains(
+			t,
+			err.Error(),
+			"User.Name",
+			"the wrapped error must name the model and field",
+		)
+
+		require.Contains(
+			t,
+			err.Error(),
+			"string",
+			"the wrapped error must name the field's type",
+		)
+
+		require.Contains(
+			t,
+			err.Error(),
+			"*string or sql.Null[string]",
+			"the wrapped error must name the fix",
+		)
+
+		require.Contains(
+			t,
+			err.Error(),
+			"converting NULL to string is unsupported",
+			"the wrapped error must keep the original database/sql error",
+		)
 	})
 }
