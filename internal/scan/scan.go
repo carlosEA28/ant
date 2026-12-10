@@ -242,7 +242,12 @@ type scanColumnError struct {
 func (e *scanColumnError) Error() string {
 	return fmt.Sprintf(
 		"ant: %s.%s is NULL in the database but the field is a %s: make it *%s or sql.Null[%s]: %v",
-		e.model, e.field, e.typ, e.typ, e.typ, e.err,
+		e.model,
+		e.field,
+		e.typ,
+		e.typ,
+		e.typ,
+		e.err,
 	)
 }
 
