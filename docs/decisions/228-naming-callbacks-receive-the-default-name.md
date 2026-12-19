@@ -11,7 +11,7 @@ code: [options_conventions.go, internal/meta/meta.go]
 tests: [tests/features/model_definition/inheritance_test.go, tests/features/migrations/options_test.go]
 ---
 
-# 203. Naming callbacks receive the default name
+# 228. Naming callbacks receive the default name
 
 **In short:** `Naming.Table` and `Naming.Column` receive both the Go name and the name ant derives from it.
 
