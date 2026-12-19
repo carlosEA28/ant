@@ -1,4 +1,4 @@
-package tests
+package value_handling
 
 import (
 	"testing"
@@ -7,16 +7,17 @@ import (
 
 	"github.com/skudra-go/ant"
 	"github.com/skudra-go/ant/internal/testdb"
+	"github.com/skudra-go/ant/tests/conformance/fixture"
 )
 
 // A NULL read into a plain field fails, and ant wraps the database/sql scan
 // error with the model and field and the fix, keeping the original error.
-func TestScanErrorWrapsModelAndField(t *testing.T) {
+func TestConformanceScanErrorWrapsModelAndField(t *testing.T) {
 	testdb.ForEach(t, func(t *testing.T, target testdb.Target) {
-		app := openApp(t, target)
+		app := fixture.OpenApp(t, target)
 		ctx := t.Context()
 
-		_, err := ant.Raw[User](app, "SELECT NULL AS name").All(ctx)
+		_, err := ant.Raw[fixture.User](app, "SELECT NULL AS name").All(ctx)
 		require.Error(t, err)
 
 		require.Contains(
